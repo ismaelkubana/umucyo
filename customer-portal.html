@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Customer Portal | {{name}}</title>
+<meta name="description" content="Request Umucyo services and manage your bookings.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="css/portal.css">
+</head>
+<body data-page="customer-portal" data-portal="customer">
+<header id="site-header"></header>
+<main class="portal-main">
+  <div class="container">
+    <div class="portal-heading portal-welcome">
+      <div><span class="eyebrow">Customer portal</span><h1>Welcome, <span data-user-name></span></h1><p>Choose a service and keep track of your requests.</p></div>
+      <button class="btn btn-ghost" type="button" data-logout>Sign out</button>
+    </div>
+    <div class="portal-layout">
+      <section class="portal-card">
+        <h2>Request a service</h2>
+        <form id="createBooking" class="portal-form">
+          <label>Service<select name="offer_id" id="serviceSelect" required></select></label>
+          <label>Location<input name="location" maxlength="300" placeholder="e.g. Kimironko, Kigali" required></label>
+          <label>Preferred date<input name="preferred_date" type="date"></label>
+          <label>Notes<textarea name="notes" maxlength="2000" rows="4" placeholder="Share any details that will help the provider."></textarea></label>
+          <button class="btn btn-primary" type="submit">Send booking request</button>
+        </form>
+      </section>
+      <section class="portal-card">
+        <h2>Available services</h2>
+        <div id="serviceList" class="service-list"></div>
+      </section>
+    </div>
+    <section class="portal-card portal-section">
+      <h2>Your bookings</h2>
+      <div id="bookingList" class="table-wrap"></div>
+    </section>
+    <p class="portal-notice" id="portalNotice" role="status" aria-live="polite"></p>
+  </div>
+</main>
+<footer id="site-footer"></footer>
+<script src="js/main.js"></script>
+<script src="js/portal.js"></script>
+</body>
+</html>

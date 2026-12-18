@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seller Portal | {{name}}</title>
+<meta name="description" content="Manage Umucyo service listings and customer booking requests.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="css/portal.css">
+</head>
+<body data-page="seller-portal" data-portal="seller">
+<header id="site-header"></header>
+<main class="portal-main">
+  <div class="container">
+    <div class="portal-heading portal-welcome">
+      <div><span class="eyebrow">Seller portal</span><h1>Welcome, <span data-user-name></span></h1><p>Manage your service offers and customer requests.</p></div>
+      <button class="btn btn-ghost" type="button" data-logout>Sign out</button>
+    </div>
+    <div class="portal-layout">
+      <section class="portal-card">
+        <h2>Add a service offer</h2>
+        <form id="createService" class="portal-form">
+          <label>Service title<input name="title" maxlength="120" required></label>
+          <label>Category<input name="category" maxlength="80" placeholder="e.g. Home Care" required></label>
+          <label>Description<textarea name="description" maxlength="2000" rows="4" required></textarea></label>
+          <label>Price information<input name="price_label" maxlength="100" placeholder="Request a quote"></label>
+          <label>Service location<input name="location" maxlength="200" placeholder="Kigali, Rwanda" required></label>
+          <button class="btn btn-primary" type="submit">Publish service</button>
+        </form>
+      </section>
+      <section class="portal-card">
+        <h2>Your service offers</h2>
+        <div id="sellerServices" class="service-list"></div>
+      </section>
+    </div>
+    <section class="portal-card portal-section">
+      <h2>Booking requests</h2>
+      <div id="bookingList" class="table-wrap"></div>
+    </section>
+    <p class="portal-notice" id="portalNotice" role="status" aria-live="polite"></p>
+  </div>
+</main>
+<footer id="site-footer"></footer>
+<script src="js/main.js"></script>
+<script src="js/portal.js"></script>
+</body>
+</html>

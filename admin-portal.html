@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Administration Portal | {{name}}</title>
+<meta name="description" content="Manage marketplace accounts, services, and bookings.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="css/portal.css">
+</head>
+<body data-page="admin-portal" data-portal="admin">
+<header id="site-header"></header>
+<main class="portal-main">
+  <div class="container">
+    <section id="adminSetup" class="portal-card admin-setup" hidden>
+      <span class="eyebrow">One-time setup</span>
+      <h1>Create the first super-admin</h1>
+      <p>Use the bootstrap key configured in Cloudflare to create the first administrator. This form disappears after setup is complete.</p>
+      <form id="bootstrapForm" class="portal-form">
+        <label>Administrator name<input name="name" minlength="2" maxlength="100" required></label>
+        <label>Administrator email<input name="email" type="email" required></label>
+        <label>Password (at least 12 characters)<input name="password" type="password" minlength="12" maxlength="200" required></label>
+        <label>One-time bootstrap key<input name="key" type="password" required autocomplete="off"></label>
+        <button class="btn btn-primary" type="submit">Create administrator</button>
+      </form>
+    </section>
+    <div id="adminDashboard" hidden>
+      <div class="portal-heading portal-welcome">
+        <div><span class="eyebrow">Super-admin portal</span><h1>Marketplace administration</h1><p>Manage accounts, service listings, and booking requests.</p></div>
+        <button class="btn btn-ghost" type="button" data-logout>Sign out</button>
+      </div>
+      <section class="portal-card portal-section">
+        <h2>Accounts</h2>
+        <p>Promote approved providers to sellers or suspend accounts.</p>
+        <div id="adminUsers" class="table-wrap"></div>
+      </section>
+      <section class="portal-card portal-section">
+        <h2>Service listings</h2>
+        <p>Review and suspend marketplace listings.</p>
+        <div id="adminServices" class="table-wrap"></div>
+      </section>
+      <section class="portal-card portal-section">
+        <h2>All bookings</h2>
+        <div id="bookingList" class="table-wrap"></div>
+      </section>
+    </div>
+    <p class="portal-notice" id="portalNotice" role="status" aria-live="polite"></p>
+  </div>
+</main>
+<footer id="site-footer"></footer>
+<script src="js/main.js"></script>
+<script src="js/portal.js"></script>
+</body>
+</html>

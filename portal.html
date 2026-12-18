@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>User Portal | {{name}}</title>
+<meta name="description" content="Sign in to your Umucyo service marketplace account.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="css/portal.css">
+</head>
+<body data-page="portal">
+<header id="site-header"></header>
+<main class="portal-main">
+  <div class="container">
+    <div class="portal-heading">
+      <span class="eyebrow">Umucyo marketplace</span>
+      <h1>Your service hub, all in one place.</h1>
+      <p>Sign in to request services, manage bookings, or run your seller account.</p>
+    </div>
+    <div class="portal-auth-grid">
+      <section class="portal-card">
+        <h2>Welcome back</h2>
+        <p>Sign in to continue to your portal.</p>
+        <form id="loginForm" class="portal-form">
+          <label>Email address<input name="email" type="email" autocomplete="email" required></label>
+          <label>Password<input name="password" type="password" autocomplete="current-password" required></label>
+          <button class="btn btn-primary" type="submit">Sign in</button>
+        </form>
+      </section>
+      <section class="portal-card">
+        <h2>Create a customer account</h2>
+        <p>Seller accounts are approved by Umucyo administration.</p>
+        <form id="registerForm" class="portal-form">
+          <label>Your name<input name="name" autocomplete="name" minlength="2" maxlength="100" required></label>
+          <label>Email address<input name="email" type="email" autocomplete="email" required></label>
+          <label>Password <span class="field-hint">(at least 12 characters)</span><input name="password" type="password" autocomplete="new-password" minlength="12" maxlength="200" required></label>
+          <button class="btn btn-primary" type="submit">Create account</button>
+        </form>
+      </section>
+    </div>
+    <p class="portal-notice" id="portalNotice" role="status" aria-live="polite"></p>
+    <p class="portal-footnote">Bookings are requests only. A service provider will confirm availability and arrange payment with you.</p>
+  </div>
+</main>
+<footer id="site-footer"></footer>
+<script src="js/main.js"></script>
+<script src="js/portal.js"></script>
+</body>
+</html>

@@ -76,8 +76,8 @@ const STEPS = [
   /* ---------- header & footer ---------- */
   function renderChrome() {
     const page = document.body.dataset.page;
-    const links = [["index.html", "Home", "home"], ["services.html", "Services", "services"], ["about.html", "About", "about"], ["contact.html", "Contact", "contact"]];
-    const nav = links.map(l => `<a href="${l[0]}" class="${page === l[2] ? "active" : ""}">${l[1]}</a>`).join("");
+    const links = [["index.html", "Home", "home"], ["services.html", "Services", "services"], ["about.html", "About", "about"], ["contact.html", "Contact", "contact"], ["portal.html", "User Portal", "portal"]];
+    const nav = links.map(l => `<a href="${l[0]}" class="${page === l[2] || (l[2] === "portal" && page.endsWith("-portal")) ? "active" : ""}">${l[1]}</a>`).join("");
     const wa = `https://wa.me/${SITE.whatsapp}`;
     document.title = document.title.replace("{{name}}", `${SITE.name} ${SITE.tagline}`);
 
@@ -117,6 +117,7 @@ const STEPS = [
             <div><h4>Company</h4><ul>
               <li><a href="index.html">Home</a></li><li><a href="services.html">Services</a></li>
               <li><a href="about.html">About Us</a></li><li><a href="contact.html">Contact</a></li>
+              <li><a href="portal.html">User Portal</a></li>
               <li><a href="contact.html#booking">Book a Service</a></li></ul></div>
             <div><h4>Get in touch</h4><ul>
               <li><a href="tel:${SITE.phone.replace(/\s/g, "")}">${SITE.phone}</a></li>

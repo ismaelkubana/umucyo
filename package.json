@@ -1,0 +1,13 @@
+{
+  "name": "umucyo-marketplace",
+  "private": true,
+  "scripts": {
+    "dev": "wrangler pages dev .",
+    "deploy": "wrangler pages deploy . --project-name=umucyo-marketplace",
+    "db:migrate:local": "wrangler d1 migrations apply umucyo-marketplace --local",
+    "db:migrate:remote": "wrangler d1 migrations apply umucyo-marketplace --remote"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  }
+}

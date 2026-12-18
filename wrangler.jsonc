@@ -1,8 +1,14 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "umucyo-marketplace",
+  "name": "umucyo",
+  "main": "worker.js",
   "compatibility_date": "2026-12-18",
-  "pages_build_output_dir": ".",
+  "assets": {
+    "directory": ".",
+    "binding": "ASSETS",
+    "html_handling": "none",
+    "run_worker_first": ["/api/*"]
+  },
   "d1_databases": [
     {
       "binding": "DB",

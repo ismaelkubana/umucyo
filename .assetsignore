@@ -1,0 +1,12 @@
+/.assetsignore
+/.dev.vars*
+/.gitignore
+/.git/**
+/.wrangler/**
+/README.md
+/functions/**
+/migrations/**
+/node_modules/**
+/package*.json
+/worker.js
+/wrangler.jsonc

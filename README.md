@@ -1,6 +1,6 @@
 # Umucyo Service Marketplace
 
-A Cloudflare Pages site with three separate portals: customer, seller, and super-admin. The API runs as Pages Functions and uses Cloudflare D1. Customers can request the six existing Umucyo services; sellers can publish offers and handle bookings; administrators manage accounts, listings, and bookings. Payments are arranged offline.
+A Cloudflare Worker with static assets and a D1 database, using the existing `umucyo` Worker name. It includes separate customer, seller, and super-admin portals. Customers can request the six existing Umucyo services; sellers can publish offers and handle bookings; administrators manage accounts, listings, and bookings. Payments are arranged offline.
 
 ## Run locally
 
@@ -14,16 +14,16 @@ A Cloudflare Pages site with three separate portals: customer, seller, and super
 
 The local D1 database is stored in `.wrangler/` and is not committed.
 
-## Deploy to Cloudflare Pages
+## Deploy to Cloudflare Workers
 
-1. Create a Pages project named `umucyo-marketplace` in the Cloudflare dashboard, or with `npx wrangler pages project create umucyo-marketplace`.
-2. Create a D1 database and set its ID in `wrangler.jsonc` as above.
+1. Create a D1 database in Cloudflare or run `npx wrangler d1 create umucyo-marketplace`.
+2. Set its database ID in `wrangler.jsonc`, replacing `REPLACE_WITH_D1_DATABASE_ID`.
 3. Apply the production schema: `npm run db:migrate:remote`.
-4. Add the one-time setup key as a Pages secret: `npx wrangler pages secret put BOOTSTRAP_ADMIN_KEY --project-name=umucyo-marketplace`. Use a long random value and do not commit it.
-5. Deploy with `npm run deploy`, or connect the repository to Cloudflare Pages using `.` as the build output directory.
-6. Visit `/admin-portal.html`, create the first super-admin, and remove the bootstrap secret in Cloudflare once setup is complete.
+4. Add the one-time setup key: `npx wrangler secret put BOOTSTRAP_ADMIN_KEY`. Use a long random value and do not commit it.
+5. In the existing `umucyo` Workers Builds project, use `/` as the root, no build command, and `npx wrangler deploy` as the deploy command. The GitHub push will then build and deploy using the Worker config.
+6. Visit `/admin-portal.html`, create the first super-admin, and remove the bootstrap secret with `npx wrangler secret delete BOOTSTRAP_ADMIN_KEY`.
 
-For Git-connected Pages deployments, configure `BOOTSTRAP_ADMIN_KEY` as a secret environment variable in the Pages project before the first deployment. Configure the `DB` D1 binding from `wrangler.jsonc` in the Pages project settings if the dashboard does not pick it up automatically.
+The worker's D1 binding and static asset configuration are defined in `wrangler.jsonc`. The `.assetsignore` file prevents Worker source, migrations, and local configuration from being served as public assets.
 
 ## Portals
 

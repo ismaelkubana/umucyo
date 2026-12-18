@@ -181,7 +181,7 @@ async function getServices(db, { admin = false, sellerId = null } = {}) {
   return result.results;
 }
 
-async function handleApi(request, env) {
+export async function handleApi(request, env) {
   const { pathname } = new URL(request.url);
   const db = env.DB;
   const method = request.method.toUpperCase();

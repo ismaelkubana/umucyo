@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact &amp; Booking | {{name}}</title>
+<meta name="description" content="Book a service or get in touch. Requests are sent straight to our WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="contact">
+<header id="site-header"></header>
+
+<main>
+  <section class="page-hero">
+    <div class="container">
+      <span class="eyebrow">Contact &amp; booking</span>
+      <h1>Let's get your service booked.</h1>
+      <p>Fill in the form and your request opens in WhatsApp, ready to send. We reply quickly to confirm availability.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="container contact-grid">
+      <aside class="info-card">
+        <div><h3>Talk to us</h3><p>We are happy to answer questions before you book.</p></div>
+        <div><p>Phone</p><a data-site="phone" id="phoneLink" href="#"></a></div>
+        <div><p>Email</p><a data-site="email" id="mailLink" href="#"></a></div>
+        <div><p>WhatsApp</p><a href="#" id="waLink" target="_blank" rel="noopener">Chat with us</a></div>
+        <div><p>Location</p><strong data-site="city"></strong></div>
+      </aside>
+
+      <div class="form-card" id="booking">
+        <h2 style="font-size:1.8rem">Book a service</h2>
+        <form id="bookingForm">
+          <div class="form-grid">
+            <div class="field full"><label for="service">Service</label><select id="service" name="service" required></select></div>
+            <div class="field"><label for="name">Your name</label><input id="name" name="name" required autocomplete="name"></div>
+            <div class="field"><label for="phone">Phone number</label><input id="phone" name="phone" type="tel" required autocomplete="tel"></div>
+            <div class="field full"><label for="location">Location / address</label><input id="location" name="location" required placeholder="e.g. Kimironko, Kigali"></div>
+            <div class="field"><label for="date">Preferred date</label><input id="date" name="date" type="date"></div>
+            <div class="field"><label for="time">Preferred time</label><input id="time" name="time" type="time"></div>
+            <div class="field full"><label for="notes">Special instructions</label><textarea id="notes" name="notes" placeholder="Anything we should know?"></textarea></div>
+          </div>
+          <button class="btn btn-primary" type="submit">Send request on WhatsApp</button>
+          <p class="note">Your details are only used to prepare the WhatsApp message to us.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer id="site-footer"></footer>
+<script src="js/main.js"></script>
+<script>document.addEventListener("DOMContentLoaded",()=>{
+  document.getElementById("phoneLink").href="tel:"+SITE.phone.replace(/\s/g,"");
+  document.getElementById("mailLink").href="mailto:"+SITE.email;
+  document.getElementById("waLink").href="https://wa.me/"+SITE.whatsapp;
+});</script>
+</body>
+</html>

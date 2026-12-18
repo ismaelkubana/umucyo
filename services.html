@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Services | {{name}}</title>
+<meta name="description" content="Car wash, laundry and dry cleaning, house cleaning, restaurant cleaning, tourism transport and hair salon services in Rwanda.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="services">
+<header id="site-header"></header>
+
+<main>
+  <section class="page-hero">
+    <div class="container">
+      <span class="eyebrow">Premium lifestyle &amp; business support</span>
+      <h1>Services designed with detail, comfort and care.</h1>
+      <p>Reliable everyday services under one professional brand, from spotless cars and fresh laundry to clean homes, smooth transport and elegant hair care.</p>
+      <div class="hero-actions" style="margin-top:28px;display:flex;gap:14px;flex-wrap:wrap">
+        <a class="btn btn-gold" href="contact.html#booking">Request a Service</a>
+        <a class="btn btn-outline-light" href="#" id="waHero">Book on WhatsApp</a>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">What we offer</span>
+        <h2>Detailed service categories</h2>
+        <p>Choose the service you need and we will guide you with a clear process, proper timing and professional execution.</p>
+      </div>
+      <div class="grid-3" data-services="full"></div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="container split">
+      <div>
+        <span class="eyebrow">Why choose us</span>
+        <h2>One hub, many services, one premium standard.</h2>
+        <p style="margin-top:16px">Make one request and we coordinate the rest, with clear communication and quality you can rely on.</p>
+      </div>
+      <div class="feature-grid">
+        <div class="feature reveal"><div class="mark">✦</div><h3>Clear booking</h3><p>Share your needs, location and preferred timing.</p></div>
+        <div class="feature reveal"><div class="mark">✦</div><h3>Professional handling</h3><p>Attention to detail and customer comfort on every job.</p></div>
+        <div class="feature reveal"><div class="mark">✦</div><h3>Premium finish</h3><p>A polished, satisfying result every time.</p></div>
+        <div class="feature reveal"><div class="mark">✦</div><h3>Local expertise</h3><p>Kigali-based, supporting customers across Rwanda.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="section-head center" style="text-align:center">
+        <span class="eyebrow">Simple process</span>
+        <h2>How to get started</h2>
+      </div>
+      <div class="steps" data-steps></div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="container">
+      <div class="cta">
+        <h2>Ready when you are</h2>
+        <p>Send your request and we will help you choose the right option.</p>
+        <div class="row">
+          <a class="btn btn-gold" href="contact.html#booking">Contact Us</a>
+          <a class="btn btn-outline-light" href="#" id="waCta">WhatsApp Now</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer id="site-footer"></footer>
+<script src="js/main.js"></script>
+<script>document.addEventListener("DOMContentLoaded",()=>{["waHero","waCta"].forEach(id=>{const a=document.getElementById(id);if(a){a.href="https://wa.me/"+SITE.whatsapp;a.target="_blank";a.rel="noopener"}})});</script>
+</body>
+</html>
